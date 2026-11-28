@@ -1,8 +1,11 @@
 @import 'tailwindcss';
 
 :root {
+    --action: #efb23a;
+    --action-strong: #a86e0c;
     --background: #faf5e8;
     --background-surface: #fffdf7;
+    --background-surface-soft: #f2e9d3;
     --border: #e3d8bd;
     --border-strong: #8f8565;
     --foreground: #26271d;
@@ -11,8 +14,11 @@
 }
 
 @theme inline {
+    --color-action: var(--action);
+    --color-action-strong: var(--action-strong);
     --color-background: var(--background);
     --color-background-surface: var(--background-surface);
+    --color-background-surface-soft: var(--background-surface-soft);
     --color-border: var(--border);
     --color-border-strong: var(--border-strong);
     --color-foreground: var(--foreground);
@@ -20,11 +26,18 @@
     --color-primary: var(--primary);
     --color-primary-soft: var(--primary-soft);
 
-    --font-main: 'DM Sans', system-ui, sans-serif;
-    --font-title: 'Young Serif', Georgia, serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --font-serif: 'Young Serif', Georgia, serif;
+}
+
+@layer base {
+    :focus-visible {
+        outline: 2px solid var(--color-action-strong);
+    }
 }
 
 body {
     background: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
 }
