@@ -9,6 +9,7 @@
     --border: #e3d8bd;
     --border-strong: #8f8565;
     --foreground: #26271d;
+    --foreground-muted: #5c5a45;
     --primary: #3f6547;
     --primary-soft: #e3ecdd;
 }
@@ -22,22 +23,21 @@
     --color-border: var(--border);
     --color-border-strong: var(--border-strong);
     --color-foreground: var(--foreground);
-
+    --color-foreground-muted: var(--foreground-muted);
     --color-primary: var(--primary);
     --color-primary-soft: var(--primary-soft);
 
-    --font-sans: 'DM Sans', system-ui, sans-serif;
-    --font-serif: 'Young Serif', Georgia, serif;
+    --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+    --font-serif: var(--font-young-serif), Georgia, serif;
+
+    --shadow-action-primary: 0 2px 0 0 var(--action-strong);
+    --shadow-action-primary-focused: 0 4px 0 0 var(--action-strong);
+    --shadow-action-outline-focused: 0 2px 0 0 var(--border);
 }
 
 @layer base {
     :focus-visible {
         outline: 2px solid var(--color-action-strong);
+        outline-offset: 2px;
     }
-}
-
-body {
-    background: var(--color-background);
-    color: var(--color-foreground);
-    font-family: var(--font-sans);
 }
