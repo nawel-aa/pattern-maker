@@ -16,6 +16,7 @@ interface RadioGroupOption {
 }
 
 interface RadioGroupProps {
+    disabled?: boolean;
     info?: RadioGroupInfo;
     label: string;
     name: string;
@@ -25,12 +26,13 @@ interface RadioGroupProps {
 }
 
 function RadioGroup({
+    disabled,
     info,
     label,
-    value,
     name,
     onValueChange,
-    options
+    options,
+    value
 }: RadioGroupProps) {
     const [showInfo, setShowInfo] = useState(false);
     const infoId = useId();
@@ -46,7 +48,10 @@ function RadioGroup({
     }
 
     return (
-        <fieldset aria-describedby={showInfo ? infoId : undefined}>
+        <fieldset
+            aria-describedby={showInfo ? infoId : undefined}
+            disabled={disabled}
+        >
             {/* Label */}
             <legend className="font-bold text-lg float-left">{label}</legend>
 
