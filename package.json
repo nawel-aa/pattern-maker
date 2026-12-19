@@ -2,10 +2,12 @@
     "name": "pattern-maker",
     "version": "0.1.0",
     "private": true,
+    "type": "module",
     "scripts": {
         "dev": "next dev",
         "build": "next build",
         "start": "next start",
+        "test": "vitest",
         "lint": "eslint",
         "format": "prettier --write .",
         "format:check": "prettier --check ."
@@ -20,13 +22,19 @@
     },
     "devDependencies": {
         "@tailwindcss/turbopack": "4.3.3",
-        "@types/node": "^20",
+        "@tailwindcss/vite": "^4.3.3",
+        "@types/node": "^26.6.12",
         "@types/react": "^19",
         "@types/react-dom": "^19",
+        "@vitejs/plugin-react": "^6.3.1",
+        "@vitest/browser-playwright": "^5.1.2",
         "eslint": "^9",
         "eslint-config-next": "16.4.6",
+        "playwright": "^1.66.0",
         "prettier": "^3.10.1",
         "tailwindcss": "4.3.3",
-        "typescript": "^5"
+        "typescript": "^5",
+        "vitest": "^5.1.2",
+        "vitest-browser-react": "^2.3.0"
     }
 }
