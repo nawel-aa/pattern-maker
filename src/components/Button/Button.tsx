@@ -1,10 +1,14 @@
 import cn from '@/utils/cn';
-import { LucideIcon } from 'lucide-react';
-import { ComponentProps } from 'react';
+import { ComponentProps, ComponentType, ReactNode } from 'react';
+
+interface IconProps {
+    size: number;
+}
 
 interface ButtonProps extends ComponentProps<'button'> {
-    PrefixIcon?: LucideIcon;
-    SuffixIcon?: LucideIcon;
+    children: ReactNode;
+    PrefixIcon?: ComponentType<IconProps>;
+    SuffixIcon?: ComponentType<IconProps>;
     variant?: 'primary' | 'outline';
 }
 
