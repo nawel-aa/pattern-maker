@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pattern Maker 🧶
 
-## Getting Started
+**Un générateur de patrons de pull raglan, sur mesure.**
+On choisit la forme de son pull, sa laine et ses points. L'application calcule le patron correspondant et le prépare en PDF, prêt à tricoter.
 
-First, run the development server:
+> 🚧 Projet en cours de développement. Voir [l'onglet projet](https://github.com/users/nawel-aa/projects/3).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Pourquoi ce projet ?
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Pour créer un patron de tricot à sa taille, sa laine ou ses envies, il faut souvent faire tous les calculs à la main : nombre de mailles, diminutions, longueurs… Pattern Maker automatise ces calculs à partir de quelques choix simples.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+C'est aussi un **projet personnel d'apprentissage**. Je m'en sers pour progresser en **TypeScript** et en **React** sur un cas concret, avec une vraie logique métier, des maquettes réalisées en amont et une attention particulière portée à l'accessibilité.
 
-## Learn More
+## Fonctionnalités prévues
 
-To learn more about Next.js, take a look at the following resources:
+Le parcours se déroule en trois étapes, avec un aperçu du pull qui se met à jour en direct :
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Forme** : taille (du XS au 5XL, ou à partir de ses propres mesures), aisance, longueur du corps et des manches, forme des manches, col et bordures.
+2. **Échantillon** : laine, aiguilles et échantillon (nombre de mailles et de rangs), qui servent de base aux calculs.
+3. **Points** : choix du point pour le corps et pour les manches (jersey, point de riz, côtes, point mousse…), avec leur diagramme.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+À la fin du parcours, un **récapitulatif** affiche le niveau de difficulté et les chiffres clés. On peut alors **télécharger le patron en PDF**.
 
-## Deploy on Vercel
+L'interface est pensée pour le grand écran comme pour le mobile.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Stack technique
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Next.js 16](https://nextjs.org) · [React 19](https://react.dev) · [TypeScript](https://www.typescriptlang.org)
+- [Tailwind CSS 4](https://tailwindcss.com)
+- [Vitest](https://vitest.dev) (mode navigateur, avec Playwright) pour les tests
+- Déployé sur [Vercel](https://vercel.com)
+
+## Méthode de travail
+
+- **Maquettes d'abord** : chaque écran et chaque composant a été conçu avant d'être développé, avec une charte graphique dédiée.
+- **Une branche par fonctionnalité**, intégrée par pull request.
+- **Commits structurés**, préfixés par leur type et le numéro de la fonctionnalité, par exemple `[feat] (4): Create button component`.
+- **Tests** : les composants sont testés dans un vrai navigateur, et les calculs du patron le seront aussi, pour garantir des patrons justes et éviter les régressions.
+- **Accessibilité** : HTML sémantique, navigation au clavier, focus visible, attributs ARIA et contrastes suffisants.
+
+## Autrice
+
+Nawel Aammar · [LinkedIn](https://www.linkedin.com/in/nawel-aammar/)
