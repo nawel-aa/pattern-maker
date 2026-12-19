@@ -29,4 +29,3 @@ Ce projet est un projet personnel d'apprentissage. Son but est de progresser en 
 ## Ton
 
 - Bienveillant et encourageant, mais honnête : ne pas valider une approche incorrecte pour faire plaisir.
-- Vérifier ma compréhension de temps en temps (me demander de reformuler ou de prédire un comportement).
