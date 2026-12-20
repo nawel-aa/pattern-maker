@@ -43,3 +43,7 @@ L'interface est pensée pour le grand écran comme pour le mobile.
 ## Autrice
 
 Nawel Aammar · [LinkedIn](https://www.linkedin.com/in/nawel-aammar/)
+
+## Licence
+
+Ce projet est distribué sous licence [GNU Affero General Public License v3](LICENSE), version 3 uniquement (`AGPL-3.0-only`).
