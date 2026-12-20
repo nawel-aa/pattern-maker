@@ -9,6 +9,7 @@
     --border: #e3d8bd;
     --border-strong: #8f8565;
     --foreground: #26271d;
+    --foreground-alt: #fffdf7;
     --foreground-muted: #5c5a45;
     --primary: #3f6547;
     --primary-soft: #e3ecdd;
@@ -23,6 +24,7 @@
     --color-border: var(--border);
     --color-border-strong: var(--border-strong);
     --color-foreground: var(--foreground);
+    --color-foreground-alt: var(--foreground-alt);
     --color-foreground-muted: var(--foreground-muted);
     --color-primary: var(--primary);
     --color-primary-soft: var(--primary-soft);

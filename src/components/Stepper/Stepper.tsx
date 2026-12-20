@@ -1,0 +1,85 @@
+import cn from '@/utils/cn';
+import { Check } from 'lucide-react';
+
+interface StepperStep {
+    label: string;
+    value: string;
+}
+
+interface StepperProps {
+    label: string;
+    onValueChange: (value: string) => void;
+    steps: StepperStep[];
+    value?: string;
+}
+
+function Stepper({ label, onValueChange, steps, value }: StepperProps) {
+    const selectedStepIndex = steps.findIndex((s) => s.value === value);
+
+    return (
+        <nav aria-label={label}>
+            <ol className="flex text-center">
+                {steps.map((step, i) => {
+                    return (
+                        <li
+                            key={step.value}
+                            className={cn(
+                                'relative min-w-0 grow shrink basis-0',
+                                {
+                                    'after:absolute after:top-3 after:-right-50/100 after:left-50/100 after:h-1 after:mx-8 after:rounded-full':
+                                        i < steps.length - 1,
+                                    'after:bg-primary': i < selectedStepIndex,
+                                    'after:bg-border': i >= selectedStepIndex
+                                }
+                            )}
+                        >
+                            <button
+                                className="flex flex-col items-center w-full cursor-pointer"
+                                aria-current={
+                                    i === selectedStepIndex ? 'step' : undefined
+                                }
+                                type="button"
+                                onClick={() => onValueChange(step.value)}
+                            >
+                                <span
+                                    className={cn(
+                                        'rounded-full flex items-center justify-center w-8 h-8 mb-2 font-bold',
+                                        {
+                                            'bg-primary text-foreground-alt':
+                                                i <= selectedStepIndex,
+                                            'outline-5 outline-primary-soft':
+                                                i === selectedStepIndex,
+                                            'border-2 border-border-strong text-foreground-muted bg-background-surface':
+                                                i > selectedStepIndex
+                                        }
+                                    )}
+                                >
+                                    {i < selectedStepIndex ? (
+                                        <Check size={18} />
+                                    ) : (
+                                        <span>{i + 1}</span>
+                                    )}
+                                </span>
+
+                                <span
+                                    className={cn(
+                                        'text-sm font-bold truncate w-full',
+                                        {
+                                            'text-foreground-muted':
+                                                i > selectedStepIndex
+                                        }
+                                    )}
+                                    title={step.label}
+                                >
+                                    {step.label}
+                                </span>
+                            </button>
+                        </li>
+                    );
+                })}
+            </ol>
+        </nav>
+    );
+}
+
+export { Stepper };
