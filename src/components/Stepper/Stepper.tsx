@@ -34,7 +34,7 @@ function Stepper({ label, onValueChange, steps, value }: StepperProps) {
                             )}
                         >
                             <button
-                                className="flex flex-col items-center w-full cursor-pointer hover:*:first-of-type:outline-5 hover:*:first-of-type:outline-primary-soft"
+                                className="flex flex-col items-center w-full cursor-pointer group"
                                 aria-current={
                                     i === selectedStepIndex ? 'step' : undefined
                                 }
@@ -44,6 +44,7 @@ function Stepper({ label, onValueChange, steps, value }: StepperProps) {
                                 <span
                                     className={cn(
                                         'rounded-full flex items-center justify-center w-8 h-8 mb-2 font-bold',
+                                        'group-hover:outline-5 group-hover:outline-primary-soft',
                                         {
                                             'bg-primary text-foreground-alt':
                                                 i <= selectedStepIndex,
