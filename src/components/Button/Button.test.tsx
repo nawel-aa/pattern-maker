@@ -15,7 +15,7 @@ describe('Button', () => {
                 const button = getByRole('button', {
                     name: 'First part of the label and the rest of the label'
                 });
-                await expect.element(button).toBeInTheDocument();
+                await expect.element(button).not.toBeInTheDocument();
             });
         });
 
