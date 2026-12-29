@@ -15,6 +15,10 @@ interface StepperProps {
 
 function Stepper({ label, onValueChange, steps, value }: StepperProps) {
     const selectedStepIndex = steps.findIndex((s) => s.value === value);
+    const selectedStepIndex = Math.max(
+        steps.findIndex((s) => s.value === value),
+        0
+    );
 
     return (
         <nav aria-label={label}>
@@ -56,7 +60,12 @@ function Stepper({ label, onValueChange, steps, value }: StepperProps) {
                                     )}
                                 >
                                     {i < selectedStepIndex ? (
-                                        <Check size={18} />
+                                        <span>
+                                            <span className="sr-only">
+                                                Step {i + 1} done
+                                            </span>
+                                            <Check size={18} />
+                                        </span>
                                     ) : (
                                         <span>{i + 1}</span>
                                     )}
