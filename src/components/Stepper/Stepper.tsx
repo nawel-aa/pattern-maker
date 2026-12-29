@@ -1,20 +1,24 @@
 import cn from '@/utils/cn';
 import { Check } from 'lucide-react';
 
-interface StepperStep {
+interface StepperStep<T extends string> {
     label: string;
-    value: string;
+    value: T;
 }
 
-interface StepperProps {
+interface StepperProps<T extends string> {
     label: string;
-    onValueChange: (value: string) => void;
-    steps: StepperStep[];
-    value?: string;
+    onValueChange: (value: NoInfer<T>) => void;
+    steps: readonly StepperStep<T>[];
+    value?: NoInfer<T>;
 }
 
-function Stepper({ label, onValueChange, steps, value }: StepperProps) {
-    const selectedStepIndex = steps.findIndex((s) => s.value === value);
+function Stepper<T extends string>({
+    label,
+    onValueChange,
+    steps,
+    value
+}: StepperProps<T>) {
     const selectedStepIndex = Math.max(
         steps.findIndex((s) => s.value === value),
         0
